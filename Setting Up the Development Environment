@@ -1,0 +1,57 @@
+# PHP MySQL Project
+
+A simple PHP project that connects to a MySQL database.
+
+## How to Run
+
+1. Start Apache and MySQL using XAMPP/WAMP/MAMP.
+2. Place the project folder in the `htdocs` directory (for XAMPP).
+3. Visit `http://localhost/php-mysql-project/` in your browser.
+
+## Features
+
+- PHP and MySQL integration
+- Version control with Git and GitHub
+# Ignore system files
+.DS_Store
+Thumbs.db
+
+# Ignore sensitive files
+config.php
+.env
+
+# Ignore vendor folders if using Composer
+/vendor/
+<?php
+// MySQL connection parameters
+$host = 'localhost';
+$dbname = 'test_db';
+$username = 'root';
+$password = '';
+
+// Create connection
+$conn = new mysqli($host, $username, $password, $dbname);
+
+// Check connection
+if ($conn->connect_error) {
+    die("Connection failed: " . $conn->connect_error);
+}
+?>
+<?php
+require_once 'config.php';
+
+echo "<h1>PHP MySQL Project</h1>";
+
+// Example query
+$sql = "SELECT NOW() AS current_time";
+$result = $conn->query($sql);
+
+if ($result) {
+    $row = $result->fetch_assoc();
+    echo "Database connected successfully. Server time is: " . $row['current_time'];
+} else {
+    echo "Error in query: " . $conn->error;
+}
+
+$conn->close();
+?>
